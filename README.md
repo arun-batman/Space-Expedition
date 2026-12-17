@@ -2,7 +2,7 @@
 
 A first-person trip to the Moon or Mars that runs in the browser. Walk aboard a rocket, learn what every part of the ship does, launch, float, land, and explore.
 
-Play: https://arun-batman.github.io/space-expedition/
+Play: https://arun-batman.github.io/Space-Expedition/
 
 ## Controls
 - Phone: drag on the left to walk, on the right to look. Tap a label to walk there automatically.
