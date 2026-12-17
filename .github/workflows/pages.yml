@@ -1,25 +1,18 @@
 name: Publish site
+# GitHub Pages serves the gh-pages branch. This copies site/ there on every push to main.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
   group: pages
 jobs:
-  deploy:
+  publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
-      - id: deploy
-        uses: actions/deploy-pages@v4
+          fetch-depth: 0
+      - run: git push -f origin "$(git subtree split --prefix site HEAD):refs/heads/gh-pages"
