@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Space Expedition</title>
+<meta name="description" content="Board a rocket, fly to the Moon or Mars, and go for a walk.">
+<meta name="theme-color" content="#2a2147">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expedition">
+<meta property="og:title" content="Space Expedition"><meta property="og:description" content="Board a rocket, fly to the Moon or Mars, and go for a walk."><meta property="og:image" content="https://arun-batman.github.io/space-expedition/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Game view"></canvas>
+<div id="frame"></div><div id="visor"></div><div id="heat"></div><div id="white"></div>
+<div id="stick"><i></i></div>
+<div id="chips"></div>
+
+<header id="hud" hidden>
+  <div id="goal"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="14" fill="#f9c74f"/><ellipse cx="20" cy="22" rx="11" ry="8.5" fill="#2a2147"/><ellipse cx="16" cy="22" rx="2" ry="3" fill="#8ff5e6"/><ellipse cx="24" cy="22" rx="2" ry="3" fill="#8ff5e6"/><path d="M20 8V4" stroke="#f9c74f" stroke-width="2"/><circle cx="20" cy="3.5" r="2.5" fill="#f26d50"/></svg><div><b id="where"></b><span id="say" aria-live="polite"></span></div></div>
+  <button id="bPatch" class="round" aria-label="Your patches"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 2.2"/><path d="M12 7.2l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z" fill="currentColor"/></svg><span id="count"></span></button>
+  <button id="bMenu" class="round" aria-label="Pause and settings"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+</header>
+
+<div id="cine" hidden><div id="gauges"><div><b id="gA"></b><span id="lA">Altitude</span></div><div><b id="gB"></b><span id="lB">Speed</span></div></div><p id="cap" aria-live="polite"></p><div class="row"><button id="burn" class="btn" hidden>Hold to fire engine</button><button id="skip" class="btn ghost">Skip ahead</button></div></div>
+
+<button id="act" class="btn" hidden></button>
+<button id="jump" class="round big" hidden aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M6 13l6-6 6 6M6 19l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<section id="card" hidden role="dialog" aria-labelledby="cName"><div id="cPatch"></div><div class="body"><h2 id="cName"></h2><p id="cText"></p><p id="cFact"></p></div><div class="row"><button id="cRead" class="round" aria-label="Read aloud"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15 9a4 4 0 010 6M17.5 6.5a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button id="cMain" class="btn" hidden></button><button id="cOk" class="btn">Got it</button></div></section>
+
+<section id="lift" class="sheet" hidden role="dialog" aria-label="Lift"><h2>Which deck?</h2><div id="decks"></div><button class="btn ghost" data-close>Stay here</button></section>
+<section id="dest" class="sheet wide" hidden role="dialog" aria-label="Choose a destination"><h2>Where to?</h2><div id="worlds"></div><button class="btn ghost" data-close>Not yet</button></section>
+<section id="patches" class="full" hidden role="dialog" aria-label="Your patches"><div class="inner"><div class="top"><h2>Your patches</h2><button class="btn small" data-close>Close</button></div><p>You earn one for every place you learn about. Tap a patch to read it again.</p><div id="plist"></div></div></section>
+<section id="menu" class="sheet" hidden role="dialog" aria-label="Paused"><h2>Paused</h2>
+  <label class="set"><span>Sound</span><input type="checkbox" id="sSound"></label>
+  <label class="set"><span>Read every card aloud</span><input type="checkbox" id="sRead"></label>
+  <label class="set"><span>Look speed</span><input type="range" id="sLook" min=".4" max="2" step=".1"></label>
+  <p class="help" id="help"></p>
+  <button class="btn" data-close>Keep playing</button><button class="btn ghost" id="bQuit">Back to title</button></section>
+
+<main id="title"><div class="head"><h1>Space<br>Expedition</h1><p>Board a rocket, fly to the Moon or Mars, and go for a walk.</p></div><div class="foot"><button id="bGo" class="btn huge">Walk to the rocket</button><button id="bCont" class="btn ghost" hidden>Skip to the flight deck</button></div></main>
+<section id="end" hidden><h2>Welcome home</h2><p id="eText"></p><div id="eList"></div><div class="row"><button id="eNext" class="btn"></button><button id="ePatch" class="btn ghost">See your patches</button></div></section>
+<div id="toast" aria-live="polite"></div>
+<div id="fade"><p id="fadeT"></p></div>
+<noscript>This game needs JavaScript.</noscript>
+<script src="game.js"></script>
+</body></html>
